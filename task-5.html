@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Greeting & Password Checker</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:400px;
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+h2{
+    text-align:center;
+    color:#0077cc;
+    margin-bottom:20px;
+}
+
+label{
+    font-weight:bold;
+    display:block;
+    margin-top:15px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:2px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+input:focus{
+    border-color:#0077cc;
+    outline:none;
+}
+
+#greeting{
+    text-align:center;
+    margin-top:15px;
+    font-size:18px;
+    color:#333;
+    font-weight:bold;
+}
+
+#strength{
+    text-align:center;
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.weak{
+    color:red;
+}
+
+.strong{
+    color:green;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Live Greeting & Password Checker</h2>
+
+<label>Enter Your Name</label>
+<input type="text" id="name" placeholder="Enter your name">
+
+<p id="greeting">Hello!</p>
+
+<label>Enter Password</label>
+<input type="password" id="password" placeholder="Enter password">
+
+<p id="strength" class="weak">Weak Password</p>
+
+</div>
+
+<script>
+
+const name = document.getElementById("name");
+const greeting = document.getElementById("greeting");
+
+// Block only the first space in the name
+name.addEventListener("keydown", function(event){
+    if(event.key === " " && name.value.length === 0){
+        event.preventDefault();
+    }
+});
+
+// Live Greeting
+name.addEventListener("input", function(){
+    if(name.value === ""){
+        greeting.textContent = "Hello!";
+    }else{
+        greeting.textContent = "Hello, " + name.value + "!";
+    }
+});
+
+const password = document.getElementById("password");
+const strength = document.getElementById("strength");
+
+// Block all spaces in the password
+password.addEventListener("keydown", function(event){
+    if(event.key === " "){
+        event.preventDefault();
+    }
+});
+
+// Live Password Validation
+password.addEventListener("input", function(){
+
+    if(password.value.length >= 6 && /\d/.test(password.value)){
+        strength.textContent = "Strong Password";
+        strength.className = "strong";
+    }else{
+        strength.textContent = "Weak Password";
+        strength.className = "weak";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
