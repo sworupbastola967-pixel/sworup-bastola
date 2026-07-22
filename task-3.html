@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limited Click Counter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        #counter {
+            font-size: 60px;
+            color: black;
+            margin: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Counter (0 - 10)</h1>
+
+    <div id="counter">0</div>
+
+    <button id="decreaseBtn" onclick="decrease()" disabled>-</button>
+    <button id="increaseBtn" onclick="increase()">+</button>
+
+    <script>
+        let count = 0;
+
+        function updateDisplay() {
+            document.getElementById("counter").textContent = count;
+
+            // Turn red at the limits
+            if (count === 0 || count === 10) {
+                document.getElementById("counter").style.color = "red";
+            } else {
+                document.getElementById("counter").style.color = "black";
+            }
+
+            // Disable buttons at limits
+            if (count === 0) {
+                document.getElementById("decreaseBtn").disabled = true;
+            } else {
+                document.getElementById("decreaseBtn").disabled = false;
+            }
+
+            if (count === 10) {
+                document.getElementById("increaseBtn").disabled = true;
+            } else {
+                document.getElementById("increaseBtn").disabled = false;
+            }
+        }
+
+        function increase() {
+            if (count < 10) {
+                count++;
+            }
+            updateDisplay();
+        }
+
+        function decrease() {
+            if (count > 0) {
+                count--;
+            }
+            updateDisplay();
+        }
+
+        // Set initial state
+        updateDisplay();
+    </script>
+
+</body>
+</html>

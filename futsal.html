@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Futsal Court Booking</title>
+<link rel="stylesheet" href="ff.css">
+<style>
+    </head>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f0f4f8;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:450px;
+    background:#fff;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+h2{
+    text-align:center;
+    color:#0a7c2f;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-top:12px;
+    font-weight:bold;
+    color:#333;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    border:none;
+    background:#0a7c2f;
+    color:white;
+    font-size:17px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#086325;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>⚽ Futsal Court Booking</h2>
+
+    <form>
+
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your full name" required>
+
+        <label>Phone Number</label>
+        <input type="tel" placeholder="98XXXXXXXX" required>
+
+        <label>Email</label>
+        <input type="email" placeholder="example@email.com">
+
+        <label>Booking Date</label>
+        <input type="date" required>
+
+        <label>Time Slot</label>
+        <select required>
+            <option value="">Select Time</option>
+            <option>6:00 AM - 7:00 AM</option>
+            <option>7:00 AM - 8:00 AM</option>
+            <option>8:00 AM - 9:00 AM</option>
+            <option>9:00 AM - 10:00 AM</option>
+            <option>4:00 PM - 5:00 PM</option>
+            <option>5:00 PM - 6:00 PM</option>
+            <option>6:00 PM - 7:00 PM</option>
+            <option>7:00 PM - 8:00 PM</option>
+            <option>8:00 PM - 9:00 PM</option>
+        </select>
+
+        <label>Number of Players</label>
+        <input type="number" min="5" max="14" placeholder="e.g. 10">
+
+        <label>Payment Method</label>
+        <select required>
+            <option value="">Select Payment</option>
+            <option>Cash</option>
+            <option>eSewa</option>
+            <option>Khalti</option>
+            <option>IME Pay</option>
+        </select>
+
+        <label>Special Request</label>
+        <textarea rows="4" placeholder="Any special request..."></textarea>
+
+        <button type="submit">Book Now ⚽</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
